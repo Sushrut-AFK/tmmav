@@ -54,4 +54,6 @@ The scripts write screenshots and JSON reports under ignored `test-results/`. Th
 
 See `research/SOURCES.md` and `research/asset-manifest.json`. All photographs, logos, portraits, results, and specifications come from the official team website. The separate temporary 3D demo is credited to MathWorks and is not Avira. Copy is newly written; alumni reflections are paraphrased and explicitly labelled. No invented member roster, dates, sponsor tiers, or vehicle figures are included.
 
-The official recruitment form and official social accounts provide working external paths; there is no form submission backend. The project runs locally; no public deployment is configured here.
+The official recruitment form and official social accounts provide working external paths; there is no form submission backend. GitHub Pages publishes the site at https://sushrut-afk.github.io/tmmav/ from the `Sushrut-AFK/tmmav` repository. The `master` branch stores the source, and GitHub Pages serves the compiled `gh-pages` branch. Run `npm.cmd run deploy` to build and publish updates using your saved GitHub login.
+
+For a local production export, run `npm.cmd run build` and serve the `out/` directory with a static server. To reproduce the GitHub project URL locally, set `NEXT_PUBLIC_BASE_PATH=/tmmav` before building. `next start` does not serve static exports.

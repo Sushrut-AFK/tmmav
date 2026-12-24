@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/site-image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X, Instagram, Linkedin } from 'lucide-react';
@@ -8,7 +8,7 @@ import { assets, navigation, site } from '@/data/site';
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const path = usePathname();
+  const path = usePathname().replace(/\/$/, '') || '/';
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {

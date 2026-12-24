@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { Group, Material, Mesh, MeshStandardMaterial, Vector3, WebGLRenderer } from 'three';
 import { RotateCcw } from 'lucide-react';
+import { assetPath } from '@/lib/asset-path';
 
 export interface ExplodedCarHandle { setProgress: (progress: number) => void }
 type Part = { object: Mesh; origin: Vector3; offset: Vector3; focus: number[]; material: MeshStandardMaterial; color: number };
@@ -58,9 +59,9 @@ export const ExplodedCar = forwardRef<ExplodedCarHandle, { active: number }>(fun
         const base = new THREE.GridHelper(8, 24, 0x27383b, 0x182629); base.position.y = -0.2; scene.add(base);
         const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ color: 0x0c1517, transparent: true, opacity: 0.3 }));
         floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; scene.add(floor);
-        const response = await fetch('/models/formula-student/demo.glb', { signal: abort.signal });
+        const response = await fetch(assetPath('/models/formula-student/demo.glb'), { signal: abort.signal });
         if (!response.ok) throw new Error('Could not load demo model');
-        const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), '/models/formula-student/');
+        const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), assetPath('/models/formula-student/'));
         model = gltf.scene;
         if (disposed) { disposeModel(); return; }
         scene.add(model);

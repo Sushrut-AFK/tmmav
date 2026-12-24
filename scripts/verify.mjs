@@ -57,7 +57,7 @@ try {
   report.accessibility.push({ route: 'mobile menu', violations: mobileAxe.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) })) });
   await page.screenshot({ path: 'test-results/mobile-menu.png' });
   await dialog.getByRole('link', { name: /Our Cars/ }).click();
-  await page.waitForURL('**/cars');
+  await page.waitForURL('**/cars/');
   assert.equal(await page.getByRole('dialog').count(), 0, 'menu closes after navigation');
   const motionContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   const animated = await motionContext.newPage();

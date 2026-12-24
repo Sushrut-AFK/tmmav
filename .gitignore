@@ -5,3 +5,5 @@ out/
 .env*
 test-results/
 playwright-report/
+
+.pages-publish-*/
