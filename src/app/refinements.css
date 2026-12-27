@@ -118,10 +118,21 @@
 }
 @media(max-width:600px) and (prefers-reduced-motion:reduce){.sponsor-marquee[data-enhanced=true] .sponsor-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+.footer-wordmark { gap: .625rem; }
+.footer-wordmark img { width: clamp(36px, 3.5vw, 48px); height: auto; }
+.footer-links {
+  align-self: start;
+  grid-template-columns: repeat(2, max-content);
+  gap: .375rem 1.5rem;
+}
+.footer-links a { display: flex; align-items: center; min-height: 24px; }
 .workshop-address {
-  margin-top: 1rem;
-  max-width: 38ch;
-  font: normal .8125rem/1.7 var(--sans);
+  display: grid;
+  gap: .3rem;
+  margin-top: .875rem;
+  max-width: 47ch;
+  text-wrap: pretty;
+  font: normal .8125rem/1.5 var(--sans);
   color: #a6b0ae;
 }
 .workshop-address strong {

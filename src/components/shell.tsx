@@ -126,12 +126,17 @@ export function Footer() {
   return <footer className="site-footer">
     <div className="footer-top">
       <div>
-        <Link href="/" className="footer-wordmark">TEAM MAVERICK</Link>
+        <Link href="/" className="footer-wordmark">
+          <Image src={assets.logo} alt="" width={48} height={25} />
+          TEAM MAVERICK
+        </Link>
         <address className="workshop-address">
           <strong>Motorsports Workshop</strong>
-          Pune Vidhyarthi Grihas College of Engineering and Technology,<br />
-          44, Shiv Darshan Rd, Parvati, Nirmal Baug Colony, Vidya Nagari,
-          Parvati Paytha, Pune, Maharashtra 411009
+          <span>Pune Vidhyarthi Grihas College of Engineering and Technology</span>
+          <span>44, Shiv Darshan Rd, Parvati<br />
+            Nirmal Baug Colony, Vidya Nagari, Parvati Paytha<br />
+            Pune, Maharashtra&nbsp;411009
+          </span>
         </address>
       </div>
       <div className="footer-links">
