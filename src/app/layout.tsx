@@ -12,7 +12,7 @@ const inter = localFont({ src: [
 ], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Team Maverick — Engineered with intent.', template: '%s | Team Maverick' },
+  title: { default: 'Team Maverick', template: '%s | Team Maverick' },
   description: 'Meet Team Maverick, the Formula Student team from PVG’s College of Engineering and Technology, Pune. Explore Avira 2.0, our engineering, and the people behind the car.',
 };
 export const viewport: Viewport = { themeColor: '#0d1010' };
