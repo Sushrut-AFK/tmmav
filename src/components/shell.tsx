@@ -142,7 +142,6 @@ export function Footer() {
       <div className="footer-links">
         {navigation.slice(1).map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}
         <Link href="/team">Team & Alumni</Link>
-        <a href="#main">Back to top</a>
       </div>
       <div className="footer-address">
         <a className="workshop-directions" href={workshopDirections} target="_blank" rel="noopener noreferrer">
@@ -155,6 +154,9 @@ export function Footer() {
         </div>
       </div>
     </div>
-    <p className="footer-bottom">© {new Date().getFullYear()} Team Maverick. All rights reserved.</p>
+    <div className="footer-bottom">
+      <p>© {new Date().getFullYear()} Team Maverick. All rights reserved.</p>
+      <a href="#main">Back to top</a>
+    </div>
   </footer>;
 }
