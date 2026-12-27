@@ -11,7 +11,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
   const page = await context.newPage();
   page.on('pageerror', e => report.errors.push(e.message));
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/cars/', { waitUntil: 'networkidle' });
   await page.locator('#engineering').scrollIntoViewIfNeeded();
   const stage = page.locator('.exploded-canvas');
   await page.waitForFunction(() => document.querySelector('.exploded-canvas')?.dataset.ready === 'true', null, { timeout: 60000 });
@@ -28,6 +28,7 @@ try {
   report.checks.push('WebGL model loads; keyboard slider assembles/explodes; scroll controls part separation');
   await page.locator('.engineering-layout').screenshot({ path: 'test-results/engineering-v2.png' });
 
+  await page.goto(base, { waitUntil: 'networkidle' });
   const marquee = page.locator('.sponsor-marquee'); await marquee.scrollIntoViewIfNeeded(); await page.mouse.move(0, 0);
   const track = page.locator('.sponsor-track');
   const transform = () => track.evaluate(el => getComputedStyle(el).transform);
@@ -57,12 +58,13 @@ try {
   const reducedContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const reduced = await reducedContext.newPage();
   reduced.on('pageerror', e => report.errors.push(e.message));
-  await reduced.goto(base, { waitUntil: 'networkidle' });
+  await reduced.goto(base + '/cars/', { waitUntil: 'networkidle' });
   await reduced.locator('#engineering').scrollIntoViewIfNeeded();
   await reduced.waitForFunction(() => document.querySelector('.exploded-canvas')?.dataset.ready === 'true', null, { timeout: 60000 });
   assert.equal(await reduced.locator('.exploded-canvas').getAttribute('data-explode'), '0.000');
   await reduced.locator('#system-aerodynamics').scrollIntoViewIfNeeded();
   assert.equal(await reduced.locator('.exploded-canvas').getAttribute('data-explode'), '0.000');
+  await reduced.goto(base, { waitUntil: 'networkidle' });
   assert.equal(await reduced.locator('.sponsor-track').evaluate(el => getComputedStyle(el).animationName), 'none');
   report.checks.push('Reduced motion keeps the car assembled and stops the sponsor animation');
   assert.deepEqual(report.errors, []);

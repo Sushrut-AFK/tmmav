@@ -1,4 +1,4 @@
-﻿import { chromium } from '@playwright/test';
+import { chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -62,7 +62,7 @@ try {
   const motionContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   const animated = await motionContext.newPage();
   animated.on('pageerror', e => report.errors.push(e.message));
-  await animated.goto(base, { waitUntil: 'networkidle' });
+  await animated.goto(base + '/cars/', { waitUntil: 'networkidle' });
   await animated.waitForTimeout(1800);
   assert.ok(await animated.locator('h1').isVisible());
   await animated.locator('#system-aerodynamics').scrollIntoViewIfNeeded();
@@ -73,6 +73,7 @@ try {
   const staticPage = await noJs.newPage();
   await staticPage.goto(base);
   assert.ok(await staticPage.locator('h1').isVisible(), 'hero visible without JS');
+  await staticPage.goto(base + '/cars/');
   assert.ok(await staticPage.getByRole('heading', { name: /ONE MACHINE/ }).isVisible(), 'engineering content remains in document');
   assert.deepEqual(report.errors, []);
   const violations = report.accessibility.reduce((n, r) => n + r.violations.length, 0);
