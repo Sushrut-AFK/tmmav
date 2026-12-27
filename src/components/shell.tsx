@@ -2,12 +2,72 @@
 import Link from 'next/link';
 import Image from '@/components/site-image';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X, Instagram, Linkedin } from 'lucide-react';
 import { assets, navigation, site } from '@/data/site';
 
+function currentSection(path: string, href: string) {
+  if (path === href) return 'page';
+  if (href !== '/' && path.startsWith(href + '/')) return 'location';
+}
+
+function DesktopNavigation({ path }: { path: string }) {
+  const desktopNav = useRef<HTMLElement>(null);
+  const cursor = useRef<HTMLSpanElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+
+  useLayoutEffect(() => {
+    const nav = desktopNav.current;
+    const target = nav?.querySelector<HTMLAnchorElement>('[data-preview]');
+    const marker = cursor.current;
+    if (!nav || !target || !marker) return;
+
+    const align = () => {
+      marker.style.transform = `translateX(${target.offsetLeft}px)`;
+      marker.style.width = `${target.offsetWidth}px`;
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(nav);
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [preview]);
+
+  return (
+    <nav
+      ref={desktopNav}
+      className="desktop-nav"
+      aria-label="Main navigation"
+      data-tracking={preview !== null || undefined}
+      onPointerLeave={event => {
+        const focused = event.currentTarget.querySelector<HTMLElement>('a:focus-visible');
+        setPreview(focused?.dataset.route ?? null);
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPreview(null);
+      }}
+    >
+      {navigation.map(([name, href]) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={currentSection(path, href)}
+          data-route={href}
+          data-preview={preview === href || undefined}
+          onPointerEnter={event => { if (event.pointerType !== 'touch') setPreview(href); }}
+          onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setPreview(href); }}
+        >
+          <span>{name}</span>
+        </Link>
+      ))}
+      {preview !== null && <span ref={cursor} className="nav-cursor" aria-hidden="true" />}
+    </nav>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [pressedRoute, setPressedRoute] = useState<string | null>(null);
   const path = usePathname().replace(/\/$/, '') || '/';
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -32,11 +92,32 @@ export function Header() {
   }, [open]);
   useEffect(() => { const close = () => { if (window.innerWidth > 1180) setOpen(false); }; window.addEventListener('resize', close); return () => window.removeEventListener('resize', close); }, []);
   return <header className="site-header">
-    <Link className="brand" href="/" aria-label="Team Maverick home" onClick={() => setOpen(false)}><Image src={assets.logo} alt="" width={58} height={46} preload /><span>TEAM<br /><b>MAVERICK</b></span></Link>
-    <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([name, href]) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{name}</Link>)}</nav>
-    <span className="header-location">PUNE, IN <span className="status-dot" /></span>
+    <Link className="brand" href="/" aria-label="Team Maverick home" onClick={() => setOpen(false)}><span className="brand-mark"><Image src={assets.logo} alt="" width={300} height={154} preload /></span></Link>
+    <DesktopNavigation path={path} />
     <button ref={toggle} className="menu-toggle" tabIndex={open ? -1 : undefined} aria-expanded={open} aria-controls="mobile-navigation" aria-label="Open menu" onClick={() => setOpen(!open)}><Menu /></button>
-    {open && <div ref={panel} id="mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation"><div className="mobile-menu-top"><span className="eyebrow">EXPLORE MAVERICK</span><button aria-label="Close navigation" onClick={() => { setOpen(false); toggle.current?.focus(); }}><X size={21} /></button></div><nav aria-label="Mobile navigation">{navigation.map(([name, href], i) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? 'page' : undefined}><span>0{i + 1}</span>{name}<ArrowUpRight size={22} /></Link>)}</nav><p>STUDENT ENGINEERS. SHARED AMBITION.</p></div>}
+    {open && (
+      <div ref={panel} id="mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation">
+        <div className="mobile-menu-top">
+          <span className="eyebrow">EXPLORE MAVERICK</span>
+          <button aria-label="Close navigation" onClick={() => { setOpen(false); toggle.current?.focus(); }}><X size={21} /></button>
+        </div>
+        <nav aria-label="Mobile navigation" onPointerUp={() => setPressedRoute(null)} onPointerCancel={() => setPressedRoute(null)}>
+          {navigation.map(([name, href], i) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={currentSection(path, href)}
+              data-pressed={pressedRoute === href || undefined}
+              onPointerDown={event => { if (event.pointerType === 'touch') setPressedRoute(href); }}
+              onClick={() => setOpen(false)}
+            >
+              <span aria-hidden="true">0{i + 1}</span>{name}<ArrowUpRight size={22} />
+            </Link>
+          ))}
+        </nav>
+        <p>STUDENT ENGINEERS. SHARED AMBITION.</p>
+      </div>
+    )}
   </header>;
 }
 export function Footer() {

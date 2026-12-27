@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { assetPath } from '@/lib/asset-path';
 import { Header, Footer } from '@/components/shell';
 import { PhotoViewer } from '@/components/photo-viewer';
 import './globals.css';
@@ -15,7 +14,6 @@ const inter = localFont({ src: [
 export const metadata: Metadata = {
   title: { default: 'Team Maverick — Engineered with intent.', template: '%s | Team Maverick' },
   description: 'Meet Team Maverick, the Formula Student team from PVG’s College of Engineering and Technology, Pune. Explore Avira 2.0, our engineering, and the people behind the car.',
-  icons: { icon: assetPath('/images/logo-trimmed.png') },
 };
 export const viewport: Viewport = { themeColor: '#0d1010' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
