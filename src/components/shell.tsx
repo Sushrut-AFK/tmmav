@@ -120,7 +120,7 @@ export function Header() {
     )}
   </header>;
 }
-const workshopDirections = 'https://www.google.com/maps/dir//Motorsports+Workshop,+Pune+Vidhyarthi+Grihas+College+Of+Engineering+And+Technology,+44,+Shiv+Darshan+Rd,+Parvati,+Nirmal+Baug+Colony,+Vidya+Nagari,+Parvati+Paytha,+Pune,+Maharashtra+411009/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3bc2c10070f549d9:0xdceb5286bb93abd2?entry=s&ved=1t:269504&ictx=111';
+const workshopMap = 'https://www.google.com/maps/place/Team+Maverick/@18.4896617,73.8530225,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c10070f549d9:0xdceb5286bb93abd2!8m2!3d18.4896617!4d73.8530225!16s%2Fg%2F11ytdnxh3d?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D';
 
 export function Footer() {
   return <footer className="site-footer">
@@ -137,17 +137,22 @@ export function Footer() {
             Nirmal Baug Colony, Vidya Nagari, Parvati Paytha<br />
             Pune, Maharashtra&nbsp;411009
           </span>
+          <a className="workshop-map" href={workshopMap} target="_blank" rel="noopener noreferrer">
+            <Image src="/images/google-maps.png" width={18} height={18} alt="" />
+            View on Google Maps
+          </a>
         </address>
       </div>
       <div className="footer-links">
         {navigation.slice(1).map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}
         <Link href="/team">Team & Alumni</Link>
       </div>
-      <div className="footer-address">
-        <a className="workshop-directions" href={workshopDirections} target="_blank" rel="noopener noreferrer">
-          <Image src="/images/google-maps.png" width={32} height={32} alt="" />
-          <span><span className="eyebrow">VISIT THE WORKSHOP</span><strong>Directions on Google Maps</strong></span>
-        </a>
+      <div className="footer-contact">
+        <h2>Get in touch</h2>
+        <dl>
+          <div><dt>Email</dt><dd>team.maverick@example.com</dd></div>
+          <div><dt>Phone</dt><dd>+91 XXXXX XXXXX</dd></div>
+        </dl>
         <div className="social-links">
           <a href={site.instagram} aria-label="Team Maverick on Instagram" target="_blank" rel="noopener noreferrer"><Instagram size={19} /></a>
           <a href={site.linkedin} aria-label="Team Maverick on LinkedIn" target="_blank" rel="noopener noreferrer"><Linkedin size={19} /></a>

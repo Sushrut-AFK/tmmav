@@ -158,14 +158,24 @@
   font-weight: 600;
   color: var(--ink);
 }
-.workshop-directions {
+.workshop-map {
   display: inline-flex;
   align-items: center;
-  gap: .8rem;
-  padding: .85rem 1rem;
-  border-left: 2px solid var(--accent);
-  background: linear-gradient(105deg, #152526, var(--bg));
+  gap: .45rem;
+  justify-self: start;
+  margin-top: .35rem;
+  color: var(--ink);
 }
-.workshop-directions .eyebrow { display: block; color: #9aaead; font-size: .625rem; }
-.workshop-directions strong { font: 700 clamp(1.25rem, 2vw, 1.65rem)/1.3 var(--display); }
-.workshop-directions:hover strong, .workshop-directions:focus-visible strong { color: var(--accent); }
+.workshop-map:hover, .workshop-map:focus-visible { color: var(--accent); }
+.footer-contact h2 { font: 700 1.5rem/1.2 var(--display); }
+.footer-contact dl { display: grid; gap: .5rem; margin: .8rem 0 1rem; }
+.footer-contact dl div {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: baseline;
+  gap: .4rem;
+  font: .8125rem/1.5 var(--sans);
+}
+.footer-contact dt { color: var(--muted); }
+.footer-contact dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
+.footer-contact .social-links { margin: 0; }
