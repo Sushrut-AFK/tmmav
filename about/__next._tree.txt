@@ -4,4 +4,4 @@
 :HL["/tmmav/_next/static/media/inter_700-s.p.0ou9p7w4gcn5b.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"page","t":"d","k":"about","s":["cars","departments","gallery"]},"h":96,"c":"$Q2"}]]
-0:{"b":"5rWiROsa1yQ4pnfwH55LZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"MQKG0vlmK7K8JaMLkEZtX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
